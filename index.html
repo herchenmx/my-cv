@@ -49,9 +49,9 @@
   li::before { content:""; position:absolute; left:0; top:.55em; width:1.4mm; height:1.4mm; background:var(--accent); border-radius:50%; }
   .tagline { font-weight:700; color:var(--navy); margin-bottom:1.6mm; }
 
-  /* ---------- page 1 layout: main column + right sidebar ---------- */
-  .p1 { display:grid; grid-template-columns:1fr 45mm; column-gap:5mm; align-items:start; }
-  .stats { display:grid; grid-template-columns:1fr; gap:3mm; }
+  /* ---------- page 1 layout ---------- */
+  .p1 { }
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; margin-bottom:2mm; }
   .stat { border:.3mm solid var(--rule); border-radius:1.5mm; padding:3.5mm 4mm; }
   .stat b { display:block; font-size:17pt; color:var(--accent); line-height:1.1; }
   .stat span { display:block; font-size:8.2pt; color:var(--muted); line-height:1.25; margin-top:.6mm; }
@@ -98,7 +98,6 @@
 </div>
 </header>
 <div class="p1">
-<div class="p1-main">
   <section>
     <h2>APIs, Orchestration / BPMN, DX / Technical Documentation, SaaS, Automation, OAuth</h2>
     <!-- <p class="tagline">APIs, DX, Orchestration / BPMN, SaaS, Automation, OAuth</p> -->
@@ -110,6 +109,16 @@
     </ul>
     <br/>
   </section>
+<section>
+<h2>Achievements</h2>
+<div class="stats">
+<div class="stat"><b>76%</b><span>Reduction of the #1 customer complaint within two quarters</span></div>
+<div class="stat"><b>37%</b><span>Decrease in MTTR of critical bugs through lofi solution</span></div>
+<div class="stat"><b>23%</b><span>Fewer occurrences of critical incidents through reduction of tech debt</span></div>
+<div class="stat"><b>€340K+</b><span>Operational costs saved through switch to 1:N approach</span></div>
+<div class="stat"><b>€5M+</b><span>Revenue generated within 12 months through deep customer understanding</span></div>
+</div>
+</section>
   <section class="Competencies">
     <h2>T-Shaped Competencies</h2>
     <ul>
@@ -162,19 +171,6 @@
         </ul>
   </div>
       </section>
-</div>
-<aside class="p1-side">
-<section>
-<h2>Achievements</h2>
-<div class="stats">
-<div class="stat"><b>76%</b><span>Reduction of the #1 customer complaint within two quarters</span></div>
-<div class="stat"><b>37%</b><span>Decrease in MTTR of critical bugs through lofi solution</span></div>
-<div class="stat"><b>23%</b><span>Fewer occurrences of critical incidents through reduction of tech debt</span></div>
-<div class="stat"><b>€340K+</b><span>Operational costs saved through switch to 1:N approach</span></div>
-<div class="stat"><b>€5M+</b><span>Revenue generated within 12 months through deep customer understanding</span></div>
-</div>
-</section>
-</aside>
 </div>
 </div>
 <div class="sheet"><br/>
