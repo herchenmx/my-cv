@@ -7,9 +7,6 @@ name: Save CV as PDF
 #   GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN  (OAuth, "drive" scope)
 #   GDRIVE_FOLDER_ID  (the folder in the Drive URL: drive.google.com/drive/folders/<ID>)
 on:
-  workflow_run:
-    workflows: ["pages-build-deployment"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:

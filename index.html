@@ -52,9 +52,9 @@
   /* ---------- page 1 layout ---------- */
   .p1 { }
   .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; margin-bottom:2mm; }
-  .stat { border:.3mm solid var(--rule); border-radius:1.5mm; padding:3.5mm 4mm; }
-  .stat b { display:block; font-size:17pt; color:var(--accent); line-height:1.1; }
-  .stat span { display:block; font-size:8.2pt; color:var(--muted); line-height:1.25; margin-top:.6mm; }
+  .stat { border:.3mm solid var(--rule); border-radius:1.5mm; padding:3.5mm 4mm; overflow:hidden; }
+  .stat b { float:left; font-size:17pt; color:var(--accent); line-height:1.1; margin-right:2mm; }
+  .stat span { font-size:8.2pt; color:var(--muted); line-height:1.25; }
   .skills2 { display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:3mm; }
   .skillgroup { margin-bottom:1.6mm; }
   .skillgroup li { margin-bottom:.3mm; }
@@ -73,6 +73,7 @@
   .sub .job { margin: bottom 20px; }
   .sub .job-title { display:block; }
   .preferences-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 5mm}
+  .preferences-grid > section { margin-top: 0; }
   .culture-grid, .role-grid { display:grid; grid-template-columns:105mm 1fr; gap: 8mm}
   .culturegroup, .rolegroup { margin-bottom:1.6mm; }
   .culturegroup li, .rolegroup li { margin-bottom:.4mm; }
@@ -99,26 +100,51 @@
 </header>
 <div class="p1">
   <section>
-    <h2>APIs, Orchestration / BPMN, DX / Technical Documentation, SaaS, Automation, OAuth</h2>
+    <h2>Profile</h2>
     <!-- <p class="tagline">APIs, DX, Orchestration / BPMN, SaaS, Automation, OAuth</p> -->
     <ul>
       <li>20-year track record of launching and scaling products: from services to software platforms to commercial ecosystems.</li>
       <li>Combines hands-on technical depth — APIs, Webhooks, SSO, OAuth 2.0 / OIDC, BPMN orchestration & Agentic AI — with sharp commercial acumen to build products.</li>
       <li>Expert in translating deep market and user insight into actionable product strategy, driving growth, reliability, and revenue.</li>
       <li>Industry experience in Private Banking, Business Banking, FinTech, AdTech and InsureTech.</li>
+      <li>Deep market and cultural understanding of the German and UK markets, with native-level fluency in both English and German.</li>
     </ul>
-    <br/>
   </section>
-<section>
-<h2>Achievements</h2>
-<div class="stats">
-<div class="stat"><b>76%</b><span>Reduction of the #1 customer complaint within two quarters</span></div>
-<div class="stat"><b>37%</b><span>Decrease in MTTR of critical bugs through lofi solution</span></div>
-<div class="stat"><b>23%</b><span>Fewer occurrences of critical incidents through reduction of tech debt</span></div>
-<div class="stat"><b>€340K+</b><span>Operational costs saved through switch to 1:N approach</span></div>
-<div class="stat"><b>€5M+</b><span>Revenue generated within 12 months through deep customer understanding</span></div>
-</div>
-</section>
+<section class="skills">
+  <h2>Skills &amp; Tools</h2>
+  <div class="skills2">
+    <div>
+      <div class="skillgroup">
+        <ul>
+          <li><b>API Design:</b> REST, OpenAPI, Zod Schemas, Postman</li>
+          <li><b>CI/CD:</b> Gitlab, Github, Azure DevOps.</li>
+          <li><b>Observability:</b> Datadog, Grafana, Dynatrace, NewRelic.</li>
+          <li><b>Technical Documentation:</b> Docusaurus, Mintlify, Fern.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="skillgroup">
+        <ul>
+          <li><b>Auth & Identity:</b> OAuth 2.0, OIDC, SCIM, JIT Provisioning, RBAC</li>
+          <li><b>Product Mgt.:</b> Atlassian, Notion, Trello, Asana, Linear.</li>
+          <li><b>Automation:</b> n8n, Microsoft Power Automate.</li>
+          <li><b>AI Assisted Development:</b> Claude Code.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="skillgroup">
+        <ul>
+          <li><b>Orchestration:</b> BPMN, Temporal, State Machines</li>
+          <li><b>Analytics:</b> Tableau, Google Analytics, Posthog, Firebase, Optimizely.</li>
+          <li><b>Consumer Research:</b> Statista, Euromonitor, Mintel.</li>
+          <li><b>QA/UAT:</b> Perfecto &amp; Octane, Cypress, Postman.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  </section>
   <section class="Competencies">
     <h2>T-Shaped Competencies</h2>
     <ul>
@@ -127,8 +153,17 @@
       <li><b>Go-to-Market &amp; Commercialisation:</b> Partner Program Development, Product-Led Growth, Pricing &amp; Packaging.</li>
       <li><b>Business &amp; Ecosystem Development:</b> B2B Product Strategy, White-Label Solutions, Channel Strategy.</li>
     </ul>
-    <br/>
   </section>
+<section>
+<h2>Achievements</h2>
+<div class="stats">
+<div class="stat"><b>76%</b><span>Reduction of the #1 customer complaint within two quarters @ Neugelb / Commerzbank</span></div>
+<div class="stat"><b>37%</b><span>Decrease in MTTR of critical bugs through lofi solution @ Neugelb / Commerzbank</span></div>
+<div class="stat"><b>23%</b><span>Fewer occurrences of critical incidents through reduction of tech debt @ Neugelb / Commerzbank</span></div>
+<div class="stat"><b>€340K+</b><span>Operational costs saved through switch to 1:N approach @ Reddit</span></div>
+<div class="stat"><b>€5M+</b><span>Revenue generated within 12 months through deep customer understanding @ Reddit</span></div>
+</div>
+</section>
   <section class="looking-for">
     <h2>My Core Product Principles</h2>
     <ul>
@@ -137,40 +172,7 @@
       <li>A clear <b>customer-centric, long-term product vision</b> that all decisions flow from - rather than a business / sales strategy driving everything.</li>
       <li><b>Leveraging AI tools &amp; Automation all way into codebase & CI/CD</b> to ship fast in order to learn from real customers.</li>
     </ul>
-    <br/>
   </section>
- <section class="preferences">
-  <div class="preferences-grid">
-    <div class="culturegroup">
-    <h2>Company Culture</h2>
-        <ul><div class="label">Where I thrive:</div>
-          <li><b>Communicative:</b> on eye-level, direct, open and transparent</li>
-          <li><b>Collaborative:</b> Hearing everyone out before decisions (within reason) are made</li>
-          <li><b>Accountable:</b> Clear ownership of decisions and outcomes</li>
-          <!-- <li><b>Curious & inquisitive:</b> Always looking for better ways to work</li> -->
-          <li><b>Inclusive:</b> Good ideas can come from anywhere regardless of title</li>
-          <!-- <li><b>Experimental:</b> Willingness to try new tools/approaches (e.g. PM prototyping / coding)</li> -->
-          <!-- <li><b>Adaptable:</b> Open to changing processes when better methods emerge</li> -->
-          <br/><div class="label">Where I'm not at my best:</div>
-          <li>Rigid, highly risk-averse, slow-moving environments.</li>
-          <li>Hierarchy-driven environments with lots of office politics.</li>
-        </ul>
-      </div>
-    <div class="culturegroup">
-    <h2>Role Fit</h2>
-    <ul><div class="label">What makes me thrive:</div> 
-          <li><b>End-to-End ownership of product strategy</b> & roadmap with clear guardrails.</li>
-          <li><b>Clear strategy ("who & why")</b> with pragmatic, lightweight process.</li>
-          <li><b>True customer-centricity</b> with iterative product development.</li>
-          <li><b>Data-driven decision making</b> with meaningful metrics tied to business outcomes.</li>
-         <br/><div class="label">What doesn't work for me:</div> 
-          <!-- <li>Manual, repetitive administrative tasks.</li> -->
-          <li>Building & shipping without evidence, validation or deeper problem understanding.</li>
-          <li>Limited autonomy & lacking strategic, directive influence</li>
-          <!-- <li>Primary responsibility for marketing (GTM, positioning) or pricing.</li> -->
-        </ul>
-  </div>
-      </section>
 </div>
 </div>
 <div class="sheet"><br/>
@@ -272,42 +274,41 @@
 <li><b>Successfully developed &amp; trained junior and senior client employees,</b> shaping their roles &amp; responsibilities, subject matter understanding as well as career development</li>
 <li><b>Securing long-lasting clients (3+ years avg.)</b> by cultivating strong relationships allowing for fast iterations and identifying fitting cross- &amp; up-selling opportunities</li>
 </ul></div>
-</div><br/>
-<section class="skills">
-  <h2>Skills &amp; Tools</h2>
-  <div class="skills2">
-    <div>
-      <div class="skillgroup">
-        <ul>
-          <li><b>API Design:</b> REST, OpenAPI, Zod Schemas, Postman</li>
-          <li><b>CI/CD:</b> Gitlab, Github, Azure DevOps.</li>
-          <li><b>Observability:</b> Datadog, Grafana, Dynatrace, NewRelic.</li>
-          <li><b>Technical Documentation:</b> Docusaurus, Mintlify, Fern.</li>
+</div></div>
+<div class="sheet">
+<h2>Education</h2>
+<div class="job">
+  <div class="job-head"><div class="job-title">Aston University</div><div class="date">2007–2012</div></div>
+  <div class="sub"><div class="label">BSc (Hons) Management &amp; Strategy</div></div>
+</div>
+ <section class="preferences">
+  <div class="preferences-grid">
+    <div class="culturegroup">
+    <h2>Company Culture</h2>
+        <ul><div class="label">Where I thrive:</div>
+          <li><b>Communicative:</b> on eye-level, direct, open and transparent</li>
+          <li><b>Collaborative:</b> Hearing everyone out before decisions (within reason) are made</li>
+          <li><b>Accountable:</b> Clear ownership of decisions and outcomes</li>
+          <!-- <li><b>Curious & inquisitive:</b> Always looking for better ways to work</li> -->
+          <li><b>Inclusive:</b> Good ideas can come from anywhere regardless of title</li>
+          <!-- <li><b>Experimental:</b> Willingness to try new tools/approaches (e.g. PM prototyping / coding)</li> -->
+          <!-- <li><b>Adaptable:</b> Open to changing processes when better methods emerge</li> -->
         </ul>
       </div>
-    </div>
-    <div>
-      <div class="skillgroup">
-        <ul>
-          <li><b>Auth & Identity:</b> OAuth 2.0, OIDC, SCIM, JIT Provisioning, RBAC</li>
-          <li><b>Product Mgt.:</b> Atlassian, Notion, Trello, Asana, Linear.</li>
-          <li><b>Automation:</b> n8n, Microsoft Power Automate.</li>
-          <li><b>AI Assisted Development:</b> Claude Code.</li>
+    <div class="culturegroup">
+    <h2>Role Fit</h2>
+    <ul><div class="label">What makes me thrive:</div> 
+          <li><b>End-to-End ownership of product strategy</b> & roadmap with clear guardrails.</li>
+          <li><b>Clear strategy ("who & why")</b> with pragmatic, lightweight process.</li>
+          <li><b>True customer-centricity</b> with iterative product development.</li>
+          <li><b>Data-driven decision making</b> with meaningful metrics tied to business outcomes.</li>
+          <li>Evidence-led product development — discovery and validation before build.</li>
+          <li>A PM role with genuine strategic influence, not just feature delivery.</li>
+          <li>An environment where directness and rigorous thinking are valued over consensus-for-its-own-sake.</li>
+          <li>Seeking an environment that celebrates cultural, gender, neurological and physical diversity — where different thinking styles and abilities are seen as strengths.</li>
         </ul>
-      </div>
-    </div>
-    <div>
-      <div class="skillgroup">
-        <ul>
-          <li><b>Orchestration:</b> BPMN, Temporal, State Machines</li>
-          <li><b>Analytics:</b> Tableau, Google Analytics, Posthog, Firebase, Optimizely.</li>
-          <li><b>Consumer Research:</b> Statista, Euromonitor, Mintel.</li>
-          <li><b>QA/UAT:</b> Perfecto &amp; Octane, Cypress, Postman.</li>
-        </ul>
-      </div>
-    </div>
   </div>
-  </section>
+      </section>
 </div>
 <script>
 /* Page title, photo alt text and the mailto link are stored reversed + base64
@@ -319,7 +320,7 @@
   });
   var n = d('aGNhYm5laGNyZUggYWlyYU0=');
   document.title = n + ' – CV';
-  document.querySelector('header img').alt = n;
+  var img = document.querySelector('header img'); if (img) img.alt = n;
 })();
 </script>
 </body>
