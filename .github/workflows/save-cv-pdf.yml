@@ -1,12 +1,17 @@
 name: Save CV as PDF
 
-# Runs after GitHub Pages' built-in "pages-build-deployment" finishes
-# and uploads a timestamped PDF of the live site to Google Drive.
+# Runs after GitHub Pages' built-in "pages-build-deployment" succeeds, but only
+# if index.html (the page the PDF is printed from) changed since the last
+# successful run of this workflow. Manual runs always produce a PDF.
+# Uploads a timestamped PDF of the live site to Google Drive.
 #
 # Required repository secrets:
 #   GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN  (OAuth, "drive" scope)
 #   GDRIVE_FOLDER_ID  (the folder in the Drive URL: drive.google.com/drive/folders/<ID>)
 on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -17,10 +22,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  pdf:
+  changes:
     if: >
       github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      changed: ${{ steps.gate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Did index.html change since the last successful PDF run?
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run: always build the PDF."; echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          BASE=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/save-cv-pdf.yml/runs?status=success&per_page=1" \
+                   --jq '.workflow_runs[0].head_sha // empty')
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "No usable previous run ($BASE): building the PDF."; echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git diff --quiet "$BASE" "$SHA" -- index.html; then
+            echo "index.html unchanged since $BASE: skipping PDF."; echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "index.html changed since $BASE: building the PDF."; echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  pdf:
+    needs: changes
+    if: needs.changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Wait for the live site to update
