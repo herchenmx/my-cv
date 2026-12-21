@@ -33,3 +33,4 @@ Use conventional commits: `feat:`, `fix:`, `ci:`, `chore:`, `refactor:`, `feat!:
 ## Repo-specific: CV site
 - Served pages `index.html` / `index2.html` are **generated**. Edit the readable sources in `_src/`, then run `python3 _src/build.py` and commit both.
 - Body content is base64-injected by JS on purpose (AI-crawler blocking). Keep `robots.txt` and the `noindex` meta tag in place.
+- GitHub Pages serves only `index.html` and `robots.txt`; everything else must 404. `_config.yml` `exclude` is a deny-list, so add any new repo-only file to it.
