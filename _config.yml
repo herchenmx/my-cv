@@ -1,6 +1,10 @@
-# Keep repo-only files off the published site
+# GitHub Pages (Jekyll) can only deny-list, so every repo file except the ones we
+# want served (index.html, robots.txt) must be listed here. Anything not listed
+# is published. Add new repo-only files here.
 exclude:
   - CLAUDE.md
   - README.md
+  - index2.html
   - _src
+  - _headers
   - .github
